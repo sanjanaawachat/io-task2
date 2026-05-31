@@ -1,0 +1,29 @@
+<div class="container mt-5">
+  <div class="row">
+
+    <div class="col-md-6">
+      <app-todo-form
+        (emitupdateobj)="onupdatedtodo($event)"
+        [editObj]="oneditdata"
+        (emitnewobj)="addtodoform($event)">
+      </app-todo-form>
+    </div>
+
+    <div class="col-md-6">
+      <ng-container *ngIf="todoArr.length > 0; else notodo">
+        <app-todo-list
+          (emitedittodoobj)="onedittodoobj($event)"
+          (emitremoveobj)="onremovetodo($event)"
+          [gettodolist]="todoArr">
+        </app-todo-list>
+      </ng-container>
+
+      <ng-template #notodo>
+        <p class="alert alert-info">
+          NO TODO ADDED YET !!!
+        </p>
+      </ng-template>
+    </div>
+
+  </div>
+</div>

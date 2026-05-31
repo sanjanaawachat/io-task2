@@ -1,0 +1,26 @@
+<div class="card">
+  <div class="card-body">
+    <ul  class="list-group">
+      <li *ngFor="let todo of gettodolist" class="list-group-item">
+
+        <strong>{{ todo.title }}</strong>
+
+        <p>
+          <input type="checkbox" [checked]="todo.completed" />
+          {{ todo.completed ? 'Completed' : 'Pending' }}
+        </p>
+
+        <div class="d-flex justify-content-between">
+          <button (click)="ontodoedit(todo)" class="btn btn-outline-primary">
+            <mat-icon>edit</mat-icon>
+          </button>
+
+          <button (click)="ontodoremove(todo.id)" class="btn btn-outline-danger">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </div>
+
+      </li>
+    </ul>
+  </div>
+</div>
